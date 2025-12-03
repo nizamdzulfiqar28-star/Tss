@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizam DzR x Raps Dev.Tech <\>- Permintaan Maaf yang sebesar-besarnya dan sedikit portofolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #10b981;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --card-bg: #f9fafb;
+            --border: #e5e7eb;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+            --accent: #8b5cf6;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        .dark-theme {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #34d399;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --border: #374151;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(0, 0, 0, 0.4);
+            --accent: #a78bfa;
+            --danger: #f87171;
+            --success: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 12px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--border);
+            transform: rotate(15deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Messages Section */
+        .messages-section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .message-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 16px var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px var(--shadow-hover);
+        }
+
+        .message-card:nth-child(even) {
+            border-left-color: var(--secondary);
+        }
+
+        .message-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .message-card p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .message-card:last-child p {
+            margin-bottom: 0;
+        }
+
+        /* Response Section */
+        .response-section {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .response-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .response-btn {
+            padding: 16px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 280px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .forgive-btn {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .forgive-btn:hover {
+            background-color: #0da271;
+            transform: translateY(-5px);
+        }
+
+        .not-forgive-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .not-forgive-btn:hover {
+            background-color: #dc2626;
+            transform: translateY(-5px);
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            padding: 60px 0;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .portfolio-card {
+            background-color: var(--bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 16px var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px var(--shadow-hover);
+        }
+
+        .portfolio-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .portfolio-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .portfolio-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .footer-text {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+        .delay-5 { animation-delay: 0.5s; opacity: 0; }
+        .delay-6 { animation-delay: 0.6s; opacity: 0; }
+        .delay-7 { animation-delay: 0.7s; opacity: 0; }
+        .delay-8 { animation-delay: 0.8s; opacity: 0; }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation: float 25s infinite linear;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            width: 60px;
+            height: 60px;
+            animation: float 30s infinite linear reverse;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 30%;
+            left: 8%;
+            width: 30px;
+            height: 30px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .messages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .response-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .response-btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Nizam<span>DzR.Dev_Tech </span></div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="floating">Nizam DzR X Raps.Dev_Tech<\></h1>
+            <p class="hero-subtitle">Permintaan maaf yang tulus dan besar , serta sedikit Portfolio </p>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section class="messages-section">
+        <div class="container">
+            <h2 class="section-title">Permintaan Maaf</h2>
+            <div class="messages-grid">
+                <!-- Each apology message in separate card -->
+                <div class="message-card animate delay-1">
+                    <p>Óla, gw Nizam DzR x Raps.Dev_Tech . Disini gw ingin menyampaikan Permintaan maaf mengenai kesalahan yang gw perbuat ke lu.</p>
+                </div>
+                
+                <div class="message-card animate delay-2">
+                    <p>Mohon maaf yang sebesar besarnya kalo gw punya salah ke lu, Kesalahan gw mohon di wajarkan karena gw baru terjun ke dunia percintaan dan segala nya pasti di bawa ke perasaan.</p>
+                </div>
+                
+                <div class="message-card animate delay-3">
+                    <p>Gw pengen masalah ini clear kagak ada yang tersisa, karena gw pengen hidup aman tanpa masalah.</p>
+                </div>
+                
+                <div class="message-card animate delay-4">
+                    <p>Dan gw harap semua masalah ini bisa diselesaikan tanpa ada kekerasan. Karena jika lu bermain kekerasan, maka gw bakal mainin teknik manipulasi gw dan wa lu bakal gw bug + ban. Karena gw orangnya tidak suka kekerasan dan tidak suka beremosi tinggi.</p>
+                </div>
+                
+                <div class="message-card animate delay-5">
+                    <p>Gw yapping kek gini bukan tanpa sebab Cok, gw yapping kek gini cuma Buat minta maaf.</p>
+                </div>
+                
+                <div class="message-card animate delay-6">
+                    <p>Gw orangnya gak suka debat + adu yapping. Apalagi maen tangan. Gw sukanya Penjelasan singkat dan bermakna, cuman sekarang gw cuman mo ngasih penjelasan ke lu dikit ae lah yapping gw nya.</p>
+                </div>
+                
+                <div class="message-card animate delay-7">
+                    <p>Ma gw mah santai ae, kalo dibawa emosi? Tools hacking + Bug gw ready.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Response Section -->
+    <section class="response-section">
+        <div class="container">
+            <h2 class="section-title">Jawaban Lu</h2>
+            <p>Pilih salah satu jawaban dan kirim via WhatsApp</p>
+            
+            <div class="response-options">
+                <button class="response-btn forgive-btn" id="forgiveBtn">
+                    <i class="fas fa-heart"></i>
+                    Oke lu gw maafin (wa gw bakal aman)
+                </button>
+                
+                <button class="response-btn not-forgive-btn" id="notForgiveBtn">
+                    <i class="fas fa-bug"></i>
+                    Gw gak bakal maafin lu sama sekali (tapi wa gw bakal di bug Ama lu)
+                </button>
+            </div>
+            
+            <p class="footer-text">Jawaban akan dikirim ke WhatsApp Nizam</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title">Portfolio Keahlian IT</h2>
+            <p class="hero-subtitle">Nizam DzR.Dev_Tech <\> - Web Developer & Software Engineer</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-card animate delay-1">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Membangun website responsif dan aplikasi web modern dengan HTML5, CSS3, JavaScript, dan framework terkini.</p>
+                </div>
+                
+                <div class="portfolio-card animate delay-2">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Software Engineering</h3>
+                    <p>Mengembangkan aplikasi desktop dan mobile dengan arsitektur yang scalable dan maintainable.</p>
+                </div>
+                
+                <div class="portfolio-card animate delay-3">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Cybersecurity</h3>
+                    <p>Keahlian dalam pengujian keamanan, bug bounty, dan implementasi keamanan untuk aplikasi web.</p>
+                </div>
+                
+                <div class="portfolio-card animate delay-4">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Membuat desain yang optimal di semua perangkat, dari desktop hingga mobile.</p>
+                </div>
+                
+                <div class="portfolio-card animate delay-5">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Database Management</h3>
+                    <p>Desain dan implementasi database SQL & NoSQL untuk aplikasi skala kecil hingga enterprise.</p>
+                </div>
+                
+                <div class="portfolio-card animate delay-6">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Debugging & Optimization</h3>
+                    <p>Identifikasi dan perbaikan bug, serta optimasi performa aplikasi untuk pengalaman pengguna terbaik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Nizam DzR.Dev_Tech</div>
+            <p class="footer-text">Web Developer & Software Engineer dengan spesialisasi dalam pengembangan aplikasi modern dan solusi teknologi inovatif.</p>
+            
+            <div class="contact-info">
+                <a href="https://wa.me/62895365185464" class="whatsapp-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
+                </a>
+            </div>
+            
+            <p style="margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                &copy; 2025 Nizam DzR.Dev_Tech . Semua hak dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme or prefer-color-scheme
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+            document.body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // WhatsApp Response Functions
+        const phoneNumber = "62895365185464";
+        
+        document.getElementById('forgiveBtn').addEventListener('click', function() {
+            const message = "Oke lu gw maafin (wa gw bakal aman)";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+        
+        document.getElementById('notForgiveBtn').addEventListener('click', function() {
+            const message = "Gw gak bakal maafin lu sama sekali (tapi wa gw bakal di bug Ama lu)";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.message-card, .portfolio-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add floating animation to random elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.message-card, .portfolio-card');
+            cards.forEach(card => {
+                // Add random slight delay to floating effect
+                const randomDelay = Math.random() * 0.5;
+                card.style.animationDelay = `${randomDelay}s`;
+            });
+            
+            // Add more floating background elements
+            for (let i = 0; i < 5; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                
+                // Random position and size
+                const size = Math.random() * 30 + 20;
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.left = `${Math.random() * 100}%`;
+                
+                // Random animation
+                const duration = Math.random() * 30 + 20;
+                element.style.animationDuration = `${duration}s`;
+                element.style.animationDirection = Math.random() > 0.5 ? 'normal' : 'reverse';
+                
+                document.body.appendChild(element);
+            }
+        });
+    </script>
+</body>
+</html>
